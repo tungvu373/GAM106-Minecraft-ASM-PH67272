@@ -1,11 +1,7 @@
--- ============================================================================
--- GAM106 - LẬP TRÌNH GAME BACK-END - ASSIGNMENT (MINECRAFT)
--- Sinh viên: Vũ Khánh Tùng - MSSV: PH67272
--- Bản tương thích Shared Windows Hosting (MonsterASP / Somee / Azure SQL)
--- Không chạy USE master / CREATE DATABASE (chạy trực tiếp trong DB đã cấp)
--- ============================================================================
+-- Assignment GAM106 - Game Minecraft (Bản chạy trên SQL Server Hosting)
+-- Sinh viên: Vũ Khánh Tùng (PH67272)
 
--- Xóa các bảng cũ (nếu có) theo đúng thứ tự ngược khóa ngoại
+-- Xóa các bảng cũ nếu đã tồn tại
 IF OBJECT_ID(N'dbo.Transactions', N'U') IS NOT NULL DROP TABLE dbo.Transactions;
 IF OBJECT_ID(N'dbo.DoQuest', N'U') IS NOT NULL DROP TABLE dbo.DoQuest;
 IF OBJECT_ID(N'dbo.Inventory', N'U') IS NOT NULL DROP TABLE dbo.Inventory;
@@ -161,9 +157,7 @@ CREATE TABLE Transactions (
 );
 GO
 
--- ============================================================================
--- NHẬP DỮ LIỆU MẪU (ÍT NHẤT 5 BẢN GHI CHO MỖI BẢNG)
--- ============================================================================
+-- Nhập dữ liệu mẫu cho 13 bảng
 
 INSERT INTO Account (email, password, charName) VALUES
 ('steve@minecraft.vn', 'Steve123@', N'Steve'),

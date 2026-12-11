@@ -8,12 +8,10 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Lấy chuỗi kết nối từ appsettings.json
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<MinecraftDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// Cấu hình JWT Authentication theo Slide 5
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -35,14 +33,13 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
-// Cấu hình Swagger UI + XML Comments + Bearer Token theo Slide 3 & Slide 5
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "GAM106 - Minecraft Back-End API (PH67272)",
+        Title = "Minecraft API - PH67272",
         Version = "v1",
-        Description = "ASP.NET Core 8 Web API & Entity Framework Core (Database First) cho Assignment GAM106 - Game Minecraft"
+        Description = "Web API quản lý dữ liệu game Minecraft (GAM106)"
     });
 
     var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";

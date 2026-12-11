@@ -36,7 +36,6 @@ namespace MinecraftAPI.Controllers
 
         private bool VerifyAccountPassword(Account account, string plainPassword)
         {
-            // Hỗ trợ cả mật khẩu đã băm bằng PasswordHasher (PBKDF2) lẫn dữ liệu seed ban đầu
             if (!string.IsNullOrEmpty(account.Password) && account.Password.StartsWith("AQAAAA"))
             {
                 var verify = _passwordHasher.VerifyHashedPassword(account, account.Password, plainPassword);
@@ -70,7 +69,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Kiểm tra trạng thái máy chủ API và kết nối cơ sở dữ liệu SQL Server (Y4)
+        /// Kiểm tra trạng thái API và kết nối SQL Server
         /// </summary>
         [HttpGet("health")]
         public async Task<IActionResult> Health()
@@ -97,7 +96,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Đăng nhập tài khoản người chơi Minecraft và nhận JWT Token (Slide 5)
+        /// Đăng nhập tài khoản người chơi và lấy JWT Token
         /// </summary>
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginDTO loginDTO)
@@ -127,7 +126,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Y3.1 - Lấy thông tin tất cả các loại tài nguyên trong game
+        /// Lấy danh sách tất cả các loại tài nguyên trong game
         /// </summary>
         [HttpGet("resources")]
         public async Task<IActionResult> GetAllResources()
@@ -159,7 +158,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Y3.2 - Lấy thông tin tất cả người chơi theo từng chế độ chơi (ví dụ: Sinh tồn)
+        /// Lấy danh sách người chơi theo chế độ chơi
         /// </summary>
         [HttpGet("players-by-mode/{modeName}")]
         public async Task<IActionResult> GetPlayersByMode(string modeName)
@@ -218,7 +217,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Y3.3 - Lấy tất cả các vũ khí có giá trị trên 100 điểm kinh nghiệm
+        /// Lấy các vũ khí có giá trị trên 100 điểm kinh nghiệm
         /// </summary>
         [HttpGet("weapons-over-100")]
         public async Task<IActionResult> GetWeaponsOver100Exp()
@@ -253,7 +252,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Y3.4 - Lấy thông tin các item mà người chơi (userId) có thể mua với số điểm kinh nghiệm tích lũy hiện tại (tùy chọn lọc theo playId)
+        /// Lấy danh sách item người chơi có thể mua theo điểm kinh nghiệm hiện tại
         /// </summary>
         [HttpGet("affordable-items/{userId}")]
         public async Task<IActionResult> GetAffordableItems(int userId, [FromQuery] int? playId = null)
@@ -339,7 +338,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Y3.5 - Lấy thông tin các item có tên chứa từ 'kim cương' và có giá trị dưới 500 điểm kinh nghiệm
+        /// Lấy các item có tên chứa 'kim cương' và giá trị dưới 500 điểm kinh nghiệm
         /// </summary>
         [HttpGet("diamond-items-under-500")]
         public async Task<IActionResult> GetDiamondItemsUnder500()
@@ -374,7 +373,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Y3.6 - Lấy thông tin tất cả các giao dịch mua item và phương tiện của một người chơi cụ thể (userId), sắp xếp theo thứ tự thời gian
+        /// Lấy lịch sử giao dịch mua item và phương tiện của người chơi theo thời gian
         /// </summary>
         [HttpGet("transactions/{userId}")]
         public async Task<IActionResult> GetTransactionsByPlayer(int userId)
@@ -432,7 +431,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Lấy chi tiết một item theo mã iId (hỗ trợ REST Location header cho Y3.7)
+        /// Lấy thông tin chi tiết một item theo mã
         /// </summary>
         [HttpGet("items/{id}")]
         public async Task<IActionResult> GetItemById(int id)
@@ -464,7 +463,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Y3.7 - Thêm thông tin của một item mới vào cửa hàng
+        /// Thêm thông tin một item mới
         /// </summary>
         [HttpPost("items")]
         public async Task<IActionResult> AddItem([FromBody] ItemCreateDTO dto)
@@ -523,7 +522,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Y3.8 - Cập nhật mật khẩu của người chơi (xác thực mật khẩu cũ và lưu bản băm PasswordHasher)
+        /// Cập nhật mật khẩu của người chơi
         /// </summary>
         [HttpPut("players/{userId}/password")]
         public async Task<IActionResult> UpdatePassword(int userId, [FromBody] UpdatePasswordDTO dto)
@@ -547,12 +546,11 @@ namespace MinecraftAPI.Controllers
                     return BadRequest(_response);
                 }
 
-                // Lưu bản băm PBKDF2 an toàn bằng PasswordHasher (theo kiến thức Lab 4)
                 account.Password = _passwordHasher.HashPassword(account, dto.NewPassword);
                 await _context.SaveChangesAsync();
 
                 _response.IsSuccess = true;
-                _response.Notification = "Cập nhật mật khẩu thành công (đã mã hóa PasswordHasher)";
+                _response.Notification = "Cập nhật mật khẩu thành công";
                 _response.Data = new
                 {
                     account.UId,
@@ -571,7 +569,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Y3.9 - Lấy danh sách các item được mua nhiều nhất (xử lý cả trường hợp đồng hạng và bảng xếp hạng đầy đủ)
+        /// Lấy danh sách các item được mua nhiều nhất
         /// </summary>
         [HttpGet("top-purchased-items")]
         public async Task<IActionResult> GetMostPurchasedItems()
@@ -626,7 +624,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Y3.10 - Lấy danh sách tất cả người chơi và số lần họ đã mua hàng (bao gồm cả người chơi mua 0 lần)
+        /// Lấy danh sách tất cả người chơi và số lần mua hàng
         /// </summary>
         [HttpGet("players-purchase-count")]
         public async Task<IActionResult> GetAllPlayersPurchaseCount()
@@ -661,7 +659,7 @@ namespace MinecraftAPI.Controllers
         }
 
         /// <summary>
-        /// Thực hiện giao dịch mua 1 item hoặc phương tiện (trừ EXP, cộng kho đồ, lưu Transactions trong Transaction DB - yêu cầu JWT Bearer)
+        /// Mua item hoặc phương tiện bằng điểm kinh nghiệm
         /// </summary>
         [HttpPost("buy")]
         [Authorize]

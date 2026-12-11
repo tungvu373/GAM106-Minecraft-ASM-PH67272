@@ -44,7 +44,6 @@ public partial class MinecraftDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        // Chuỗi kết nối được cấu hình tập trung qua Dependency Injection trong Program.cs (appsettings.json)
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

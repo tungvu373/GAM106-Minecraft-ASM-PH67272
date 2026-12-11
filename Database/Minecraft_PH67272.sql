@@ -1,8 +1,6 @@
--- ============================================================================
--- GAM106 - LẬP TRÌNH GAME BACK-END - ASSIGNMENT (MINECRAFT)
--- Sinh viên: Vũ Khánh Tùng - MSSV: PH67272
--- Y2: Cài đặt CSDL vật lý trên Microsoft SQL Server (13 bảng, >= 5 bản ghi/bảng)
--- ============================================================================
+-- Assignment GAM106 - Game Minecraft
+-- Sinh viên: Vũ Khánh Tùng (PH67272)
+-- Tạo CSDL MinecraftGameDB (13 bảng và dữ liệu mẫu)
 
 USE master;
 GO
@@ -20,8 +18,7 @@ GO
 USE MinecraftGameDB;
 GO
 
--- 1. Bảng Account (Tài khoản & nhân vật người chơi)
--- Lưu ý: password VARCHAR(255) hỗ trợ lưu chuỗi băm PasswordHasher (PBKDF2) khi đổi mật khẩu
+-- 1. Account
 CREATE TABLE Account (
     uId INT IDENTITY(1,1) PRIMARY KEY,
     email VARCHAR(50) NOT NULL UNIQUE CHECK (email LIKE '%@%.%'),
@@ -161,9 +158,7 @@ CREATE TABLE Transactions (
 );
 GO
 
--- ============================================================================
--- NHẬP DỮ LIỆU MẪU (ÍT NHẤT 5 BẢN GHI CHO MỖI BẢNG)
--- ============================================================================
+-- Nhập dữ liệu mẫu cho các bảng
 
 -- 1. Account (6 người chơi)
 INSERT INTO Account (email, password, charName) VALUES
@@ -287,8 +282,7 @@ INSERT INTO DoQuest (status, [time], qId, pId) VALUES
 (0, '2026-11-09', 4, 5);
 GO
 
--- 13. Transactions (10 giao dịch mua item & phương tiện theo thời gian)
--- Lưu ý: Account 6 (TanThu) chưa mua hàng lần nào để kiểm chứng Y3.10 (0 lần)
+-- 13. Transactions
 INSERT INTO Transactions (iId, pId, [time], [value]) VALUES
 (11, 1, '2026-11-02 08:30:00', 80),   -- Steve mua Thuyền gỗ (Phương tiện)
 (3,  1, '2026-11-04 15:10:00', 350),  -- Steve mua Kiếm kim cương (Vũ khí)
