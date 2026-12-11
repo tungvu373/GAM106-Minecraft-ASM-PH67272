@@ -22,8 +22,8 @@ GAM106-Minecraft-ASM-PH67272/
     └── MinecraftAPI/
         ├── Controllers/MinecraftController.cs
         ├── Data/MinecraftDbContext.cs  # EF Core 8 Database First (tiêm ConnectionString qua DI)
-        ├── DTO/MinecraftDtos.cs
-        ├── Models/                     # 13 Entity classes sinh tự động từ SQL Server
+        ├── DTO/                        # BuyItemDTO, ItemCreateDTO, LoginDTO, UpdatePasswordDTO
+        ├── Models/                     # 13 Entity classes + ResponseApi
         ├── Properties/PublishProfiles/FolderProfile.pubxml
         ├── Program.cs
         └── appsettings.json
