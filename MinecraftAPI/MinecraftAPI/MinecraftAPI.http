@@ -1,0 +1,6 @@
+@MinecraftAPI_HostAddress = http://localhost:5028
+
+GET {{MinecraftAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

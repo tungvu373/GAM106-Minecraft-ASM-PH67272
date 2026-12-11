@@ -1,0 +1,16 @@
+# Visual Studio / .NET build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+publish/
+*.zip
+*.bak
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
