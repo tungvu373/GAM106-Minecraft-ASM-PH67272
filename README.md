@@ -3,6 +3,8 @@
 - **Môn học:** GAM106 – Lập trình Game Back-End (FPT Polytechnic)
 - **Sinh viên thực hiện:** Vũ Khánh Tùng
 - **MSSV:** PH67272
+- **Link Swagger UI Online (Y4 – MonsterASP):** http://ph67272-minecraft-api.runasp.net/swagger/index.html
+- **Link Health Check Online:** http://ph67272-minecraft-api.runasp.net/api/Minecraft/health
 - **Công nghệ:** ASP.NET Core 8 Web API, Entity Framework Core 8 (**Database First**), Microsoft SQL Server, Swashbuckle Swagger (XML Docs), JWT Bearer Authentication & `PasswordHasher<Account>` (PBKDF2).
 
 ---
@@ -84,11 +86,12 @@ Cơ sở dữ liệu `MinecraftGameDB` được chuẩn hóa đến **3NF** vớ
 
 ---
 
-## 5. Hướng dẫn Publish & Deploy lên IIS / Windows Hosting (Y4)
+## 5. Triển khai Online trên Windows Hosting / IIS (Y4 – MonsterASP)
 
-- Project đã cấu hình sẵn Publish Profile `Properties/PublishProfiles/FolderProfile.pubxml` (Release, `net8.0`, `win-x86`).
-- Khi triển khai lên Shared Windows Hosting (như MonsterASP):
-  1. Chạy script `Database/Minecraft_PH67272_Hosting.sql` trong database đã cấp trên hosting.
-  2. Cập nhật `ConnectionStrings:DefaultConnection` trong `appsettings.json` trên server theo thông số SQL của hosting.
-  3. Đảm bảo `web.config` đặt `hostingModel="outofprocess"` cho ASP.NET Core Module V2.
-  4. Xác minh online qua `/api/Minecraft/health` và `/swagger/index.html`.
+- **Website live:** `http://ph67272-minecraft-api.runasp.net/` (tự động chuyển hướng sang `/swagger/index.html`)
+- **Swagger UI:** http://ph67272-minecraft-api.runasp.net/swagger/index.html
+- **Health Check:** http://ph67272-minecraft-api.runasp.net/api/Minecraft/health (`200 OK` – `database: ok`, `accounts: 6`, `items: 12`, `resources: 6`, `transactions: 10`)
+- **Database Hosting:** SQL Server riêng `db86918.databaseasp.net` (`db86918`), khởi tạo từ `Database/Minecraft_PH67272_Hosting.sql` (đủ 13 bảng & dữ liệu mẫu).
+- **Quy trình Publish & Deploy:**
+  - Cấu hình sẵn Publish Profile `Properties/PublishProfiles/FolderProfile.pubxml` (Release, `net8.0`, `win-x86`) và `web.config` với `hostingModel="outofprocess"`.
+  - Kết nối **Git Deploy** trực tiếp từ repository GitHub này lên MonsterASP (`site116622`), bảo vệ file `appsettings.json` chứa chuỗi kết nối production riêng trên server (không đẩy mật khẩu CSDL lên GitHub công khai).
