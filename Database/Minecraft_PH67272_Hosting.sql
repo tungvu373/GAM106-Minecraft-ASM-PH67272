@@ -1,4 +1,4 @@
--- Assignment GAM106 - Game Minecraft (Bản chạy trên SQL Server Hosting)
+﻿-- Assignment GAM106 - Game Minecraft (Bản chạy trên SQL Server Hosting)
 -- Sinh viên: Vũ Khánh Tùng (PH67272)
 
 -- Xóa các bảng cũ nếu đã tồn tại

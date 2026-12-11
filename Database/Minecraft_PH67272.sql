@@ -1,4 +1,4 @@
--- Assignment GAM106 - Game Minecraft
+﻿-- Assignment GAM106 - Game Minecraft
 -- Sinh viên: Vũ Khánh Tùng (PH67272)
 -- Tạo CSDL MinecraftGameDB (13 bảng và dữ liệu mẫu)
 
